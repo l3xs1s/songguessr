@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Угадай трек</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Угадай трек</h1>
+        </div>
+        <div class="header-right">
+            <button id="themeToggle" class="theme-btn" title="Переключить тему">
+                🌙
+            </button>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="sidebar left">
+            <div class="sidebar-label">Сложность</div>
+            <div class="sidebar-options">
+                <button class="sidebar-btn active" data-difficulty="easy">Легкая</button>
+                <button class="sidebar-btn" data-difficulty="medium">Средняя</button>
+                <button class="sidebar-btn" data-difficulty="hard">Тяжелая</button>
+            </div>
+        </div>
+
+        <div class="player-center">
+            <div class="player-container" id="playerContainer">
+                <div class="equalizer-wrapper">
+                    <canvas id="equalizerCanvas" width="1600" height="1600"></canvas>
+                </div>
+                <button id="playBtn" class="play-btn">
+                    <svg width="60" height="60" viewBox="0 0 40 40">
+                        <polygon points="15,8 32,20 15,32" fill="white"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Прогресс-бар -->
+            <div class="progress-container">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <input type="range" id="progressSlider" class="progress-slider" min="0" max="0" step="0.01" value="0">
+                </div>
+                <div class="time-labels">
+                    <span id="currentTime">0:00</span>
+                    <span id="totalTime">0:00</span>
+                </div>
+            </div>
+
+            <!-- Регулятор громкости -->
+            <div class="volume-container">
+                <span class="volume-icon">🔊</span>
+                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.01" value="0.8">
+            </div>
+
+
+            <div class="controls-row">
+                <div class="input-container">
+                    <input type="text" id="answerInput" placeholder="Введите название трека или исполнителя..." autocomplete="off" disabled>
+                    <div class="suggestions" id="suggestions"></div>
+                </div>
+                <button id="skipBtn" class="skip-btn" disabled>Пропустить</button>
+            </div>
+        </div>
+
+        <div class="sidebar right">
+            <div class="sidebar-label">Длительность</div>
+            <div class="sidebar-options">
+                <button class="sidebar-btn" data-time="0.1">0.1с</button>
+                <button class="sidebar-btn" data-time="1">1с</button>
+                <button class="sidebar-btn active" data-time="5">5с</button>
+                <button class="sidebar-btn" data-time="10">10с</button>
+                <button class="sidebar-btn" data-time="15">15с</button>
+                <button class="sidebar-btn" data-time="18">18с</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-cover">
+                <div class="modal-icon">♪</div>
+            </div>
+            <div class="modal-info">
+                <div class="modal-status" id="modalStatus">Правильно!</div>
+                <div class="modal-title" id="modalTitle">Название трека</div>
+                <div class="modal-artist" id="modalArtist">Исполнитель</div>
+            </div>
+            <button id="modalNextBtn" class="modal-btn">Далее</button>
+        </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
